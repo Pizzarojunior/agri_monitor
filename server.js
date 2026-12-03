@@ -141,13 +141,58 @@ function createVerificationCode() {
   return crypto.randomInt(100000, 1000000).toString();
 }
 
-async function sendVerificationEmail(user, code) {
-  if (!transporter) throw new Error("Email delivery is not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and EMAIL_FROM.");
-  await transporter.sendMail({
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "\"": "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function hasEmailDeliveryConfiguration() {
+  const hasBrevo = Boolean(process.env.BREVO_API_KEY && process.env.BREVO_SENDER_EMAIL);
+  return hasBrevo || Boolean(transporter);
+}
+
+async function sendVerificationEmail({ toEmail, toName, code }) {
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  if (apiKey || senderEmail) {
+    if (!apiKey || !senderEmail) {
+      throw new Error("Set both BREVO_API_KEY and BREVO_SENDER_EMAIL to use Brevo.");
+    }
+    const senderName = process.env.BREVO_SENDER_NAME || "AgriLens";
+    const greeting = toName || toEmail;
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        "api-key": apiKey,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: toEmail, name: greeting }],
+        subject: "Your AgriLens verification code",
+        textContent: `Hello ${greeting},\n\nYour AgriLens verification code is ${code}. It expires in 10 minutes.\n\nIf you did not create an AgriLens account, you can ignore this email.`,
+        htmlContent: `<p>Hello ${escapeHtml(greeting)},</p><p>Your AgriLens verification code is <strong>${code}</strong>. It expires in 10 minutes.</p><p>If you did not create an AgriLens account, you can ignore this email.</p>`
+      }),
+      signal: AbortSignal.timeout(10000)
+    });
+    if (!response.ok) throw new Error(`Brevo API request failed with status ${response.status}.`);
+    return response.json();
+  }
+
+  if (!transporter) {
+    throw new Error("Email delivery is not configured. Set Brevo credentials or configure SMTP in the server's .env file.");
+  }
+  return transporter.sendMail({
     from: process.env.EMAIL_FROM,
-    to: user.email,
+    to: toEmail,
     subject: "Your AgriLens verification code",
-    text: `Hello ${user.name},\n\nYour AgriLens verification code is ${code}. It expires in 10 minutes.\n\nIf you did not create an AgriLens account, you can ignore this email.`
+    text: `Hello ${toName || toEmail},\n\nYour AgriLens verification code is ${code}. It expires in 10 minutes.\n\nIf you did not create an AgriLens account, you can ignore this email.`
   });
 }
 
@@ -364,8 +409,8 @@ app.post("/api/auth/register", async (req, res) => {
   if (db.prepare("SELECT id FROM users WHERE email = ?").get(email)) {
     return res.status(409).json({ error: "An account with that email already exists. Sign in or request a new verification code." });
   }
-  if (!transporter) {
-    return res.status(503).json({ error: "Email verification is not configured. Set SMTP settings in the server's .env file, then restart the app." });
+  if (!hasEmailDeliveryConfiguration()) {
+    return res.status(503).json({ error: "Email verification is not configured. Set Brevo credentials or SMTP settings in the server's .env file, then restart the app." });
   }
 
   const user = { id: crypto.randomUUID(), name, email, role: "farmer" };
@@ -376,10 +421,10 @@ app.post("/api/auth/register", async (req, res) => {
   const codeHash = hashVerificationCode(code, codeSalt);
   const createdAt = nowIso();
   try {
-    await sendVerificationEmail(user, code);
+    await sendVerificationEmail({ toEmail: user.email, toName: user.name, code });
   } catch (error) {
     console.error("Email verification delivery failed:", error.message);
-    return res.status(502).json({ error: "We couldn't send the verification email. Check SMTP settings and try again." });
+    return res.status(502).json({ error: "We couldn't send the verification email. Check Brevo or SMTP settings and try again." });
   }
 
   try {
@@ -459,13 +504,13 @@ app.post("/api/auth/resend-code", async (req, res) => {
   if (verification && Date.now() - Date.parse(verification.last_sent_at) < OTP_RESEND_DELAY_MS) {
     return res.status(429).json({ error: "Please wait a minute before requesting another code." });
   }
-  if (!transporter) {
-    return res.status(503).json({ error: "Email verification is not configured on this server." });
+  if (!hasEmailDeliveryConfiguration()) {
+    return res.status(503).json({ error: "Email verification is not configured. Set Brevo credentials or SMTP settings in the server's .env file." });
   }
 
   const code = createVerificationCode();
   try {
-    await sendVerificationEmail(user, code);
+    await sendVerificationEmail({ toEmail: user.email, toName: user.name, code });
   } catch (error) {
     console.error("Email verification resend failed:", error.message);
     return res.status(502).json({ error: "We couldn't send the verification email. Try again later." });

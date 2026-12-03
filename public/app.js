@@ -562,6 +562,10 @@ $("#cropImage").addEventListener("change",async event=>{
 });
 
 $("#addActivity").addEventListener("click",()=>$("#activityDialog").showModal());
+$$("[data-close-dialog]").forEach(button=>button.addEventListener("click",()=>{
+  const dialog=document.getElementById(button.dataset.closeDialog);
+  if(dialog?.open)dialog.close();
+}));
 $("#activityForm").addEventListener("submit",async event=>{
   event.preventDefault();
   const form=new FormData(event.target);

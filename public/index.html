@@ -205,7 +205,7 @@
 
   <dialog id="activityDialog">
     <form method="dialog" id="activityForm">
-      <div class="dialog-header"><h2>Add activity</h2><button value="cancel" class="icon-button">×</button></div>
+      <div class="dialog-header"><h2>Add activity</h2><button type="button" data-close-dialog="activityDialog" class="icon-button">×</button></div>
       <label>Activity title<input name="title" required></label>
       <label>Type<select name="type"><option>Fertilizer</option><option>Inspection</option><option>Irrigation</option><option>Spraying</option><option>Weeding</option><option>Harvest</option></select></label>
       <label>Zone<select name="zoneId" id="activityZone"></select></label>
@@ -217,7 +217,7 @@
 
   <dialog id="farmDialog">
     <form method="dialog" id="farmForm">
-      <div class="dialog-header"><h2>Set up a farm</h2><button value="cancel" class="icon-button">×</button></div>
+      <div class="dialog-header"><h2>Set up a farm</h2><button type="button" data-close-dialog="farmDialog" class="icon-button">×</button></div>
       <p class="form-help">Only the details you enter are saved. Leave the sensor fields empty if you have no readings yet.</p>
       <label>Farm name<input name="farmName" required maxlength="100" placeholder="e.g. Green Valley Farm"></label>
       <label>Location<input name="location" required maxlength="100" placeholder="Town or region"></label>
@@ -244,7 +244,7 @@
 
   <dialog id="readingDialog">
     <form method="dialog" id="readingForm">
-      <div class="dialog-header"><h2>Enter sensor readings</h2><button value="cancel" class="icon-button">×</button></div>
+      <div class="dialog-header"><h2>Enter sensor readings</h2><button type="button" data-close-dialog="readingDialog" class="icon-button">×</button></div>
       <label>Zone<select name="zoneId" id="readingZone" required></select></label>
       <p class="form-help">Your entered values will be replaced by simulated readings within 10 seconds.</p>
       <div class="reading-input-grid">
@@ -260,7 +260,7 @@
 
   <dialog id="zoneEditDialog">
     <form method="dialog" id="zoneEditForm">
-      <div class="dialog-header"><h2>Edit farm zone</h2><button value="cancel" class="icon-button">×</button></div>
+      <div class="dialog-header"><h2>Edit farm zone</h2><button type="button" data-close-dialog="zoneEditDialog" class="icon-button">×</button></div>
       <input type="hidden" name="zoneId">
       <label>Zone name<input name="name" required maxlength="100"></label>
       <label>Crops in this zone<input name="crop" required maxlength="300"></label>
