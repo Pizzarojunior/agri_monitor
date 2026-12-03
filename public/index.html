@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgriLens - Smart Farm Monitoring</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="brand auth-brand"><span class="brand-mark">A</span><span>AgriLens</span></div>
+      <p class="eyebrow">SMART FARMING PLATFORM</p>
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="auth-description" id="authDescription">Sign in to open your farm dashboard.</p>
+      <div class="auth-tabs"><button type="button" class="active" data-auth-mode="login">Sign in</button><button type="button" data-auth-mode="register">Create account</button></div>
+      <form id="authForm">
+        <label id="authNameField" hidden>Full name<input name="name" autocomplete="name" minlength="2" maxlength="80"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required></label>
+        <p id="authError" class="auth-error" role="alert"></p>
+        <button class="primary auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <form id="verifyForm" hidden>
+        <p class="verify-address">Verification code sent to <strong id="verifyEmailLabel"></strong></p>
+        <input type="hidden" name="email">
+        <label>Six-digit verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+        <p id="verifyMessage" class="auth-error" role="status"></p>
+        <button class="primary auth-submit" type="submit">Verify email</button>
+        <button class="text-button resend-code" id="resendCode" type="button">Send a new code</button>
+      </form>
+      <small class="auth-note">Your farm data is private to your account.</small>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><span>AgriLens</span></div>
+    <nav>
+      <button class="nav-item active" data-view="overview"><span>▦</span> Overview</button>
+      <button class="nav-item" data-view="zones"><span>⌖</span> Farm Zones</button>
+      <button class="nav-item" data-view="irrigation"><span>◉</span> Irrigation</button>
+      <button class="nav-item" data-view="crops"><span>♧</span> Crop Health</button>
+      <button class="nav-item" data-view="activities"><span>✓</span> Activities</button>
+      <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+    </nav>
+    <div class="sidebar-user">
+      <div class="avatar">AR</div>
+      <div><strong id="sidebarName">Amidu Rafik</strong><small>Farm Owner</small></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <button class="mobile-menu" id="mobileMenu">☰</button>
+        <p class="eyebrow" id="todayLabel"></p>
+        <h1 id="pageTitle">Farm Overview</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="alertsButton" title="Alerts">♢<span class="badge" id="alertBadge">0</span></button>
+        <button class="avatar-button" id="headerAvatar" title="Your account">AR</button>
+        <button class="text-button" id="logoutButton">Sign out</button>
+      </div>
+    </header>
+
+    <section id="overviewView" class="view active">
+      <div class="health-banner">
+        <div>
+          <p class="eyebrow">FARM HEALTH SCORE</p>
+          <div class="score-line"><strong id="healthScore">87</strong><span>/100</span></div>
+        </div>
+        <div class="health-bars">
+          <div><span>Soil</span><div><i style="width:88%"></i></div></div>
+          <div><span>Water</span><div><i style="width:82%"></i></div></div>
+          <div><span>Weather</span><div><i style="width:76%"></i></div></div>
+          <div><span>Equipment</span><div><i style="width:92%"></i></div></div>
+        </div>
+      </div>
+
+      <article class="panel empty-farm" id="emptyFarm" hidden>
+        <span class="empty-farm-icon">＋</span>
+        <p class="eyebrow">YOUR FARM, YOUR DATA</p>
+        <h2>No farm data yet</h2>
+        <p>Add your farm and first growing zone. Sensor readings are optional; nothing is prefilled or simulated for a new account.</p>
+        <button class="primary" data-open-farm>Set up my farm</button>
+      </article>
+
+      <div id="dashboardData">
+      <div class="metric-grid" id="metricGrid"></div>
+
+      <div class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-header"><div><p class="eyebrow">MOISTURE TREND</p><h2>Soil moisture</h2></div><select id="chartRange"><option>Today</option><option>7 days</option></select></div>
+          <canvas id="moistureChart"></canvas>
+          <p class="chart-summary" id="moistureTrendSummary" aria-live="polite"></p>
+        </article>
+        <article class="panel weather-panel">
+          <div class="panel-header"><div><p class="eyebrow">WEATHER</p><h2>Local forecast</h2></div></div>
+          <div id="weatherContent"></div>
+        </article>
+      </div>
+
+      <div class="dashboard-grid lower">
+        <article class="panel">
+          <div class="panel-header"><div><p class="eyebrow">FARM MAP</p><h2>Zones</h2></div></div>
+          <div class="zone-map" id="zoneMap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-header"><div><p class="eyebrow">LATEST</p><h2>Smart alerts</h2></div><button class="text-button" data-go="alerts">View all</button></div>
+          <div class="alert-list" id="recentAlerts"></div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <section id="zonesView" class="view">
+      <div class="view-toolbar"><div><p class="eyebrow">LIVE MONITORING</p><h2>Farm Zones</h2></div><button class="primary" data-open-farm>+ Add farm</button></div>
+      <div class="zone-card-grid" id="zoneCards"></div>
+    </section>
+
+    <section id="irrigationView" class="view">
+      <div class="view-toolbar">
+        <div><p class="eyebrow">CONTROL CENTER</p><h2>Irrigation</h2></div>
+        <div class="segmented" id="modeControl"><button data-mode="automatic" class="active">Automatic</button><button data-mode="manual">Manual</button></div>
+      </div>
+      <div class="irrigation-grid">
+        <article class="panel pump-panel">
+          <p class="eyebrow">PUMP STATUS</p>
+          <div class="pump-status"><span class="pump-icon" id="pumpIcon">◉</span><div><strong id="pumpStatus">OFF</strong><small id="pumpDetail">No active zone</small></div></div>
+          <div class="pump-actions"><button class="primary" id="pumpOn">Start pump</button><button class="danger" id="pumpOff">Stop pump</button></div>
+        </article>
+        <article class="panel tank-panel">
+          <p class="eyebrow">WATER TANK</p>
+          <div class="tank-layout"><div class="tank"><div id="tankFill"></div></div><div><strong id="tankPercent">82%</strong><p id="tankVolume">820 / 1000 L</p></div></div>
+        </article>
+        <article class="panel flow-panel">
+          <p class="eyebrow">FLOW SENSOR</p><strong id="flowRate">0</strong><span> L/min</span>
+          <div class="flow-bars" id="flowBars"></div>
+        </article>
+      </div>
+      <article class="panel zone-control-panel">
+        <div class="panel-header"><div><p class="eyebrow">ZONE CONTROL</p><h2>Start irrigation for</h2></div></div>
+        <div class="irrigation-zones" id="irrigationZones"></div>
+      </article>
+    </section>
+
+    <section id="cropsView" class="view">
+      <div class="view-toolbar"><div><p class="eyebrow">IMAGE ANALYSIS</p><h2>Crop Health</h2></div></div>
+      <div class="crop-grid">
+        <article class="panel upload-panel">
+          <div id="uploadDrop" class="upload-drop">
+            <span>⌁</span><strong>Upload crop image</strong><small>PNG or JPG, up to 8 MB</small>
+            <input type="file" id="cropImage" accept="image/*">
+            <button class="primary" id="chooseImage">Choose image</button>
+          </div>
+        </article>
+        <article class="panel diagnosis-panel">
+          <p class="eyebrow">LATEST ANALYSIS</p>
+          <div id="diagnosisResult"><strong>No image analyzed</strong><p>Upload a leaf or crop image for decision-support analysis.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="activitiesView" class="view">
+      <div class="view-toolbar"><div><p class="eyebrow">CROP CALENDAR</p><h2>Activities</h2></div><button class="primary" id="addActivity">+ Add activity</button></div>
+      <article class="panel activity-panel"><div class="activity-list" id="activityList"></div></article>
+    </section>
+
+    <section id="reportsView" class="view">
+      <div class="view-toolbar"><div><p class="eyebrow">DATA & EXPORT</p><h2>Farm Reports</h2></div><a class="primary" href="/api/report.csv" download>Download CSV</a></div>
+      <div class="report-grid">
+        <article class="panel"><p class="eyebrow">DAILY SUMMARY</p><h2 id="dailySummary">-</h2><div id="reportStats"></div></article>
+        <article class="panel"><p class="eyebrow">IRRIGATION ACTIVITY</p><canvas id="waterChart"></canvas></article>
+      </div>
+      <article class="panel yield-panel">
+        <div class="panel-header"><div><p class="eyebrow">YIELD PREDICTION</p><h2>Crop yield estimator</h2></div><div id="yieldMetrics"></div></div>
+        <form class="yield-form" id="yieldForm">
+          <label>Crop<select name="Crop" required></select></label>
+          <label>Region<select name="Region" required></select></label>
+          <label>District<select name="District" required></select></label>
+          <label>Year<input name="Year" type="number" required></label>
+          <label>Land (hectares)<input name="Land_hectares" type="number" required step="any"></label>
+          <button class="primary" type="submit">Predict yield</button>
+        </form>
+        <p class="yield-data-note" id="yieldDataNote"></p>
+        <div class="yield-result" id="yieldResult">Enter farm details to estimate yield.</div>
+      </article>
+    </section>
+  </main>
+
+  <aside class="alerts-drawer" id="alertsDrawer">
+    <div class="drawer-header"><div><p class="eyebrow">NOTIFICATIONS</p><h2>Alerts</h2></div><button class="icon-button" id="closeAlerts">×</button></div>
+    <button class="text-button read-all" id="readAll">Mark all as read</button>
+    <div class="drawer-alerts" id="drawerAlerts"></div>
+  </aside>
+
+  <div class="chat-widget">
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header"><div><strong>FarmAI</strong><small>Decision assistant</small></div><button id="closeChat">×</button></div>
+      <div class="chat-messages" id="chatMessages"><div class="message bot">Hello! Ask me about a zone, moisture, irrigation, weather, alerts, or your farm trends.</div></div>
+      <form class="chat-form" id="chatForm"><input id="chatInput" maxlength="500" placeholder="e.g. Which zone is driest?" autocomplete="off"><button>›</button></form>
+    </div>
+    <button class="chat-toggle" id="chatToggle">✦</button>
+  </div>
+
+  <dialog id="activityDialog">
+    <form method="dialog" id="activityForm">
+      <div class="dialog-header"><h2>Add activity</h2><button value="cancel" class="icon-button">×</button></div>
+      <label>Activity title<input name="title" required></label>
+      <label>Type<select name="type"><option>Fertilizer</option><option>Inspection</option><option>Irrigation</option><option>Spraying</option><option>Weeding</option><option>Harvest</option></select></label>
+      <label>Zone<select name="zoneId" id="activityZone"></select></label>
+      <label>Date<input type="date" name="date" required></label>
+      <label>Notes<textarea name="notes"></textarea></label>
+      <button class="primary" value="default" id="saveActivity">Save activity</button>
+    </form>
+  </dialog>
+
+  <dialog id="farmDialog">
+    <form method="dialog" id="farmForm">
+      <div class="dialog-header"><h2>Set up a farm</h2><button value="cancel" class="icon-button">×</button></div>
+      <p class="form-help">Only the details you enter are saved. Leave the sensor fields empty if you have no readings yet.</p>
+      <label>Farm name<input name="farmName" required maxlength="100" placeholder="e.g. Green Valley Farm"></label>
+      <label>Location<input name="location" required maxlength="100" placeholder="Town or region"></label>
+      <label>Farm size<input name="farmSize" required maxlength="100" placeholder="e.g. 5 acres"></label>
+      <label>Soil type<input name="soilType" required maxlength="100" placeholder="e.g. Loamy"></label>
+      <div class="form-section-label">First growing zone</div>
+      <label>Zone name<input name="zoneName" required maxlength="100" placeholder="e.g. North field"></label>
+      <label>Crops in this zone<input name="crop" required maxlength="300" placeholder="e.g. Maize, cassava, beans"></label>
+      <small class="form-help">Enter one or more crop names, separated by commas. You can use any crop name.</small>
+      <label>Zone size<input name="zoneArea" required maxlength="100" placeholder="e.g. 1 acre"></label>
+      <label>Moisture threshold (%)<input name="moistureThreshold" type="number" min="1" max="99" required placeholder="Enter your target"></label>
+      <div class="form-section-label">Initial sensor readings (optional)</div>
+      <p class="form-help">Readings are simulated in this version, update every 10 seconds, and do not come from connected hardware.</p>
+      <div class="reading-input-grid">
+        <label>Soil moisture (%)<input name="moisture" type="number" min="0" max="100" step="any"></label>
+        <label>Temperature (°C)<input name="temperature" type="number" min="-60" max="70" step="any"></label>
+        <label>Humidity (%)<input name="humidity" type="number" min="0" max="100" step="any"></label>
+        <label>Soil pH<input name="ph" type="number" min="0" max="14" step="any"></label>
+      </div>
+      <p id="farmFormError" class="form-error" role="alert"></p>
+      <button class="primary" type="submit">Save farm</button>
+    </form>
+  </dialog>
+
+  <dialog id="readingDialog">
+    <form method="dialog" id="readingForm">
+      <div class="dialog-header"><h2>Enter sensor readings</h2><button value="cancel" class="icon-button">×</button></div>
+      <label>Zone<select name="zoneId" id="readingZone" required></select></label>
+      <p class="form-help">Your entered values will be replaced by simulated readings within 10 seconds.</p>
+      <div class="reading-input-grid">
+        <label>Soil moisture (%)<input name="moisture" type="number" min="0" max="100" step="any" required></label>
+        <label>Temperature (°C)<input name="temperature" type="number" min="-60" max="70" step="any" required></label>
+        <label>Humidity (%)<input name="humidity" type="number" min="0" max="100" step="any" required></label>
+        <label>Soil pH<input name="ph" type="number" min="0" max="14" step="any" required></label>
+      </div>
+      <p id="readingFormError" class="form-error" role="alert"></p>
+      <button class="primary" type="submit">Save readings</button>
+    </form>
+  </dialog>
+
+  <dialog id="zoneEditDialog">
+    <form method="dialog" id="zoneEditForm">
+      <div class="dialog-header"><h2>Edit farm zone</h2><button value="cancel" class="icon-button">×</button></div>
+      <input type="hidden" name="zoneId">
+      <label>Zone name<input name="name" required maxlength="100"></label>
+      <label>Crops in this zone<input name="crop" required maxlength="300"></label>
+      <small class="form-help">Enter one or more crop names, separated by commas.</small>
+      <label>Zone size<input name="area" required maxlength="100"></label>
+      <label>Soil type<input name="soilType" required maxlength="100"></label>
+      <label>Moisture threshold (%)<input name="moistureThreshold" type="number" min="1" max="99" required></label>
+      <p class="form-help">Sensor readings and history are kept when you edit a zone.</p>
+      <p id="zoneEditError" class="form-error" role="alert"></p>
+      <button class="primary" type="submit">Save changes</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

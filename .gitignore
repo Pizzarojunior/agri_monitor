@@ -1,0 +1,5 @@
+node_modules/
+.env
+data/agrilens.sqlite
+data/agrilens.sqlite-shm
+data/agrilens.sqlite-wal

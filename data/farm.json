@@ -1,0 +1,1993 @@
+{
+  "users": [
+    {
+      "id": "USR-1",
+      "name": "Amidu Rafik",
+      "email": "farmer@agrilens.local",
+      "role": "farmer"
+    }
+  ],
+  "farms": [
+    {
+      "id": "FARM-1",
+      "name": "Rafik Vegetable Farm",
+      "location": "Kumasi, Ghana",
+      "size": "5 acres",
+      "soilType": "Loamy",
+      "lat": 6.6885,
+      "lng": -1.6244
+    }
+  ],
+  "zones": [
+    {
+      "id": "A",
+      "name": "Tomato Zone",
+      "crop": "Tomato",
+      "area": "1.2 acres",
+      "soilType": "Loamy",
+      "moistureThreshold": 30,
+      "color": "#4f8f57",
+      "reading": {
+        "moisture": 38.24184268207613,
+        "temperature": 25.05447366119324,
+        "humidity": 82.71530940337708,
+        "ph": 5.968555750993249,
+        "updatedAt": "2026-12-02T13:56:30.500Z"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Pepper Zone",
+      "crop": "Pepper",
+      "area": "1.5 acres",
+      "soilType": "Sandy loam",
+      "moistureThreshold": 35,
+      "color": "#d98d45",
+      "reading": {
+        "moisture": 46.89953775200967,
+        "temperature": 34.881064136624666,
+        "humidity": 61.48297030118476,
+        "ph": 6.027472875427494,
+        "updatedAt": "2026-12-02T13:56:30.500Z"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Cabbage Zone",
+      "crop": "Cabbage",
+      "area": "1.3 acres",
+      "soilType": "Clay loam",
+      "moistureThreshold": 40,
+      "color": "#72a869",
+      "reading": {
+        "moisture": 49.52892616392141,
+        "temperature": 22.660080283608824,
+        "humidity": 76.1282997623857,
+        "ph": 6.689020878991391,
+        "updatedAt": "2026-12-02T13:56:30.500Z"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Maize Zone",
+      "crop": "Maize",
+      "area": "1.0 acre",
+      "soilType": "Loamy",
+      "moistureThreshold": 32,
+      "color": "#c9ad42",
+      "reading": {
+        "moisture": 56.26424734043573,
+        "temperature": 25.481029507233067,
+        "humidity": 68.56100562857272,
+        "ph": 6.010319134934458,
+        "updatedAt": "2026-12-02T13:56:30.500Z"
+      }
+    }
+  ],
+  "equipment": {
+    "pumpStatus": "ON",
+    "activeZoneId": "B",
+    "automaticMode": true,
+    "flowRate": 15.314433988516244,
+    "tank": {
+      "level": 30.859999999999985,
+      "capacity": 1000,
+      "available": 309
+    },
+    "lastUpdated": "2026-12-02T13:56:30.500Z"
+  },
+  "weather": {
+    "temperature": 30,
+    "condition": "Partly cloudy",
+    "rainfall": 0,
+    "forecast": [
+      {
+        "day": "Today",
+        "temperature": 30,
+        "rainChance": 20,
+        "condition": "Partly cloudy"
+      },
+      {
+        "day": "Tomorrow",
+        "temperature": 29,
+        "rainChance": 75,
+        "condition": "Rain likely"
+      },
+      {
+        "day": "Friday",
+        "temperature": 31,
+        "rainChance": 35,
+        "condition": "Cloudy"
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "id": "ALT-1796219420244-941",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Maize Zone is at 31.992425962546093% moisture.",
+      "zoneId": "D",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:50:20.245Z"
+    },
+    {
+      "id": "ALT-1796219079932-73",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Cabbage Zone is at 39.923085099217026% moisture.",
+      "zoneId": "C",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:44:39.932Z"
+    },
+    {
+      "id": "ALT-1796218359215-55",
+      "type": "temperature",
+      "severity": "warning",
+      "title": "High temperature",
+      "message": "Pepper Zone reached 35.00992278617835C.",
+      "zoneId": "B",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:32:39.215Z"
+    },
+    {
+      "id": "ALT-1796218109022-994",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Cabbage Zone is at 39.936569448147296% moisture.",
+      "zoneId": "C",
+      "isRead": true,
+      "createdAt": "2026-12-02T13:28:29.022Z"
+    },
+    {
+      "id": "ALT-1796218048961-555",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Maize Zone is at 31.92235374418902% moisture.",
+      "zoneId": "D",
+      "isRead": true,
+      "createdAt": "2026-12-02T13:27:28.961Z"
+    },
+    {
+      "id": "ALT-1796217968932-265",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Tomato Zone is at 29.9030396293755% moisture.",
+      "zoneId": "A",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:26:08.932Z"
+    },
+    {
+      "id": "ALT-1796217918900-932",
+      "type": "temperature",
+      "severity": "warning",
+      "title": "High temperature",
+      "message": "Maize Zone reached 35.22472049368265C.",
+      "zoneId": "D",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:25:18.900Z"
+    },
+    {
+      "id": "ALT-1796217644373-966",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Pepper Zone is at 28.350635216765806% moisture.",
+      "zoneId": "B",
+      "isRead": false,
+      "createdAt": "2026-12-02T13:20:44.373Z"
+    },
+    {
+      "id": "ALT-1001",
+      "type": "moisture",
+      "severity": "warning",
+      "title": "Low soil moisture",
+      "message": "Pepper Zone is at 21% moisture.",
+      "zoneId": "B",
+      "isRead": true,
+      "createdAt": "2026-12-02T11:42:00.000Z"
+    },
+    {
+      "id": "ALT-1002",
+      "type": "sensor",
+      "severity": "info",
+      "title": "Sensor communication restored",
+      "message": "Sensor D-04 is reporting normally.",
+      "zoneId": "D",
+      "isRead": true,
+      "createdAt": "2026-12-02T09:15:00.000Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-1",
+      "type": "Fertilizer",
+      "title": "Apply NPK fertilizer",
+      "zoneId": "A",
+      "date": "2026-12-05",
+      "notes": "Apply 10 kg in Tomato Zone.",
+      "createdAt": "2026-12-02T08:00:00.000Z"
+    },
+    {
+      "id": "ACT-2",
+      "type": "Inspection",
+      "title": "Inspect irrigation lines",
+      "zoneId": "B",
+      "date": "2026-12-03",
+      "notes": "Check for blocked emitters.",
+      "createdAt": "2026-12-01T09:00:00.000Z"
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-02T06:00:00.000Z",
+      "avgMoisture": 48,
+      "avgTemperature": 25.4,
+      "avgHumidity": 76,
+      "waterUsed": 40,
+      "rainfall": 2
+    },
+    {
+      "timestamp": "2026-12-02T08:00:00.000Z",
+      "avgMoisture": 45,
+      "avgTemperature": 27.2,
+      "avgHumidity": 72,
+      "waterUsed": 80,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T10:00:00.000Z",
+      "avgMoisture": 41,
+      "avgTemperature": 29.8,
+      "avgHumidity": 68,
+      "waterUsed": 25,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T12:00:00.000Z",
+      "avgMoisture": 38.75,
+      "avgTemperature": 29.75,
+      "avgHumidity": 67.25,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:19:54.349Z",
+      "avgMoisture": 38.6,
+      "avgTemperature": 29.5,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:04.356Z",
+      "avgMoisture": 38.8,
+      "avgTemperature": 29.7,
+      "avgHumidity": 67,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:14.359Z",
+      "avgMoisture": 39,
+      "avgTemperature": 29.5,
+      "avgHumidity": 67.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:24.361Z",
+      "avgMoisture": 39.1,
+      "avgTemperature": 29.9,
+      "avgHumidity": 66.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:34.367Z",
+      "avgMoisture": 39.4,
+      "avgTemperature": 30.6,
+      "avgHumidity": 66.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:44.373Z",
+      "avgMoisture": 39.4,
+      "avgTemperature": 30.6,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:20:54.376Z",
+      "avgMoisture": 39.7,
+      "avgTemperature": 30.7,
+      "avgHumidity": 67.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:21:04.380Z",
+      "avgMoisture": 39.7,
+      "avgTemperature": 30.5,
+      "avgHumidity": 67.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:21:14.398Z",
+      "avgMoisture": 39.9,
+      "avgTemperature": 30.9,
+      "avgHumidity": 68.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:21:24.407Z",
+      "avgMoisture": 40.1,
+      "avgTemperature": 31.2,
+      "avgHumidity": 68.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:21:34.423Z",
+      "avgMoisture": 39.8,
+      "avgTemperature": 31.6,
+      "avgHumidity": 68.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:21:44.473Z",
+      "avgMoisture": 40,
+      "avgTemperature": 31.1,
+      "avgHumidity": 67.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:22:18.772Z",
+      "avgMoisture": 40.1,
+      "avgTemperature": 31.2,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:22:28.791Z",
+      "avgMoisture": 40.2,
+      "avgTemperature": 30.8,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:22:38.786Z",
+      "avgMoisture": 40.4,
+      "avgTemperature": 30.6,
+      "avgHumidity": 67,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:22:48.793Z",
+      "avgMoisture": 40.5,
+      "avgTemperature": 31,
+      "avgHumidity": 66.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:22:58.799Z",
+      "avgMoisture": 40.8,
+      "avgTemperature": 31.3,
+      "avgHumidity": 67,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:08.818Z",
+      "avgMoisture": 41.1,
+      "avgTemperature": 31.2,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:18.831Z",
+      "avgMoisture": 41.2,
+      "avgTemperature": 30.6,
+      "avgHumidity": 66.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:28.843Z",
+      "avgMoisture": 41.5,
+      "avgTemperature": 30.5,
+      "avgHumidity": 66.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:38.846Z",
+      "avgMoisture": 41.8,
+      "avgTemperature": 30.5,
+      "avgHumidity": 67.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:48.856Z",
+      "avgMoisture": 42.1,
+      "avgTemperature": 30.2,
+      "avgHumidity": 67.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:23:58.859Z",
+      "avgMoisture": 42.4,
+      "avgTemperature": 29.9,
+      "avgHumidity": 67.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:08.864Z",
+      "avgMoisture": 42.5,
+      "avgTemperature": 30.1,
+      "avgHumidity": 66.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:18.872Z",
+      "avgMoisture": 42.7,
+      "avgTemperature": 29.8,
+      "avgHumidity": 66.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:28.871Z",
+      "avgMoisture": 42.7,
+      "avgTemperature": 29.9,
+      "avgHumidity": 66.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:38.883Z",
+      "avgMoisture": 42.9,
+      "avgTemperature": 30.2,
+      "avgHumidity": 66.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:48.888Z",
+      "avgMoisture": 43.2,
+      "avgTemperature": 29.7,
+      "avgHumidity": 66.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:24:58.898Z",
+      "avgMoisture": 43.3,
+      "avgTemperature": 30.2,
+      "avgHumidity": 66.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:08.898Z",
+      "avgMoisture": 43.4,
+      "avgTemperature": 29.9,
+      "avgHumidity": 66.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:18.900Z",
+      "avgMoisture": 43,
+      "avgTemperature": 30.3,
+      "avgHumidity": 66.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:28.905Z",
+      "avgMoisture": 42.9,
+      "avgTemperature": 30.5,
+      "avgHumidity": 66.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:38.906Z",
+      "avgMoisture": 42.7,
+      "avgTemperature": 30.3,
+      "avgHumidity": 66.9,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:48.912Z",
+      "avgMoisture": 42.4,
+      "avgTemperature": 30.6,
+      "avgHumidity": 67.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:25:58.928Z",
+      "avgMoisture": 42.1,
+      "avgTemperature": 31,
+      "avgHumidity": 67.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:08.932Z",
+      "avgMoisture": 41.7,
+      "avgTemperature": 31.4,
+      "avgHumidity": 67.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:18.934Z",
+      "avgMoisture": 42,
+      "avgTemperature": 31.7,
+      "avgHumidity": 68.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:28.935Z",
+      "avgMoisture": 42.3,
+      "avgTemperature": 31.1,
+      "avgHumidity": 68,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:38.937Z",
+      "avgMoisture": 42.3,
+      "avgTemperature": 30.9,
+      "avgHumidity": 68.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:48.945Z",
+      "avgMoisture": 42.6,
+      "avgTemperature": 30.8,
+      "avgHumidity": 68.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:26:58.948Z",
+      "avgMoisture": 42.8,
+      "avgTemperature": 30.5,
+      "avgHumidity": 68.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:08.952Z",
+      "avgMoisture": 42.9,
+      "avgTemperature": 31.1,
+      "avgHumidity": 68.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:18.961Z",
+      "avgMoisture": 43,
+      "avgTemperature": 31.2,
+      "avgHumidity": 67.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:28.961Z",
+      "avgMoisture": 43.2,
+      "avgTemperature": 31.2,
+      "avgHumidity": 68.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:38.968Z",
+      "avgMoisture": 43.4,
+      "avgTemperature": 31.4,
+      "avgHumidity": 68.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:48.973Z",
+      "avgMoisture": 43.5,
+      "avgTemperature": 31.2,
+      "avgHumidity": 69,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:27:58.990Z",
+      "avgMoisture": 43.6,
+      "avgTemperature": 30.8,
+      "avgHumidity": 68.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:09.001Z",
+      "avgMoisture": 43.7,
+      "avgTemperature": 30.9,
+      "avgHumidity": 69.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:19.006Z",
+      "avgMoisture": 43.9,
+      "avgTemperature": 30.4,
+      "avgHumidity": 68.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:29.022Z",
+      "avgMoisture": 44,
+      "avgTemperature": 29.8,
+      "avgHumidity": 68.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:39.028Z",
+      "avgMoisture": 44.1,
+      "avgTemperature": 29.7,
+      "avgHumidity": 68.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:49.036Z",
+      "avgMoisture": 44.4,
+      "avgTemperature": 30.1,
+      "avgHumidity": 69.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:28:59.038Z",
+      "avgMoisture": 44.7,
+      "avgTemperature": 30,
+      "avgHumidity": 69.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:09.037Z",
+      "avgMoisture": 45,
+      "avgTemperature": 30.1,
+      "avgHumidity": 68.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:19.043Z",
+      "avgMoisture": 45.1,
+      "avgTemperature": 30.3,
+      "avgHumidity": 67.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:29.047Z",
+      "avgMoisture": 45.4,
+      "avgTemperature": 30.4,
+      "avgHumidity": 68.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:39.066Z",
+      "avgMoisture": 45.5,
+      "avgTemperature": 30,
+      "avgHumidity": 68.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:49.063Z",
+      "avgMoisture": 45.7,
+      "avgTemperature": 29.9,
+      "avgHumidity": 68.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:29:59.076Z",
+      "avgMoisture": 45.8,
+      "avgTemperature": 30.3,
+      "avgHumidity": 68.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:09.088Z",
+      "avgMoisture": 46,
+      "avgTemperature": 30.3,
+      "avgHumidity": 68.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:19.089Z",
+      "avgMoisture": 46.2,
+      "avgTemperature": 30.4,
+      "avgHumidity": 68.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:29.092Z",
+      "avgMoisture": 46.4,
+      "avgTemperature": 30.2,
+      "avgHumidity": 68.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:39.111Z",
+      "avgMoisture": 46.5,
+      "avgTemperature": 30.1,
+      "avgHumidity": 67.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:49.115Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 29.5,
+      "avgHumidity": 68,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:30:59.126Z",
+      "avgMoisture": 46.3,
+      "avgTemperature": 29.5,
+      "avgHumidity": 67.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:09.141Z",
+      "avgMoisture": 46.1,
+      "avgTemperature": 29.8,
+      "avgHumidity": 67.2,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:19.144Z",
+      "avgMoisture": 45.7,
+      "avgTemperature": 29.7,
+      "avgHumidity": 67.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:29.147Z",
+      "avgMoisture": 45.2,
+      "avgTemperature": 29.5,
+      "avgHumidity": 67.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:39.172Z",
+      "avgMoisture": 45.1,
+      "avgTemperature": 29.3,
+      "avgHumidity": 67.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:49.164Z",
+      "avgMoisture": 45,
+      "avgTemperature": 29,
+      "avgHumidity": 67,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:31:59.173Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 29.3,
+      "avgHumidity": 67.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:09.179Z",
+      "avgMoisture": 44.6,
+      "avgTemperature": 29,
+      "avgHumidity": 66.9,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:19.191Z",
+      "avgMoisture": 44.3,
+      "avgTemperature": 29.4,
+      "avgHumidity": 66.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:29.199Z",
+      "avgMoisture": 44,
+      "avgTemperature": 29.8,
+      "avgHumidity": 67.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:39.215Z",
+      "avgMoisture": 43.8,
+      "avgTemperature": 29.5,
+      "avgHumidity": 68.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:49.217Z",
+      "avgMoisture": 43.5,
+      "avgTemperature": 29.4,
+      "avgHumidity": 68.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:32:59.228Z",
+      "avgMoisture": 43.4,
+      "avgTemperature": 29.7,
+      "avgHumidity": 68.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:09.229Z",
+      "avgMoisture": 43.2,
+      "avgTemperature": 29.6,
+      "avgHumidity": 68.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:19.239Z",
+      "avgMoisture": 43.1,
+      "avgTemperature": 29.8,
+      "avgHumidity": 68.9,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:29.248Z",
+      "avgMoisture": 42.9,
+      "avgTemperature": 29.9,
+      "avgHumidity": 68.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:39.261Z",
+      "avgMoisture": 42.6,
+      "avgTemperature": 30,
+      "avgHumidity": 68.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:49.309Z",
+      "avgMoisture": 42.3,
+      "avgTemperature": 30.2,
+      "avgHumidity": 69.2,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:33:59.295Z",
+      "avgMoisture": 42,
+      "avgTemperature": 29.8,
+      "avgHumidity": 69.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:09.307Z",
+      "avgMoisture": 41.8,
+      "avgTemperature": 29.6,
+      "avgHumidity": 69,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:19.307Z",
+      "avgMoisture": 41.5,
+      "avgTemperature": 29.3,
+      "avgHumidity": 69.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:29.313Z",
+      "avgMoisture": 41.7,
+      "avgTemperature": 29.6,
+      "avgHumidity": 69.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:39.336Z",
+      "avgMoisture": 42,
+      "avgTemperature": 29.7,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:49.321Z",
+      "avgMoisture": 42.3,
+      "avgTemperature": 30.4,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:34:59.337Z",
+      "avgMoisture": 42.5,
+      "avgTemperature": 30.3,
+      "avgHumidity": 69.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:09.337Z",
+      "avgMoisture": 42.6,
+      "avgTemperature": 30,
+      "avgHumidity": 69.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:19.340Z",
+      "avgMoisture": 42.8,
+      "avgTemperature": 30.1,
+      "avgHumidity": 70.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:29.348Z",
+      "avgMoisture": 42.8,
+      "avgTemperature": 29.8,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:39.365Z",
+      "avgMoisture": 43,
+      "avgTemperature": 29.8,
+      "avgHumidity": 69.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:49.366Z",
+      "avgMoisture": 43,
+      "avgTemperature": 29.5,
+      "avgHumidity": 70.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:35:59.373Z",
+      "avgMoisture": 43.1,
+      "avgTemperature": 29.6,
+      "avgHumidity": 70.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:09.385Z",
+      "avgMoisture": 43.3,
+      "avgTemperature": 29.5,
+      "avgHumidity": 70.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:19.384Z",
+      "avgMoisture": 43.4,
+      "avgTemperature": 29.3,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:29.392Z",
+      "avgMoisture": 43.5,
+      "avgTemperature": 29.2,
+      "avgHumidity": 70.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:39.397Z",
+      "avgMoisture": 43.5,
+      "avgTemperature": 29.5,
+      "avgHumidity": 70.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:49.414Z",
+      "avgMoisture": 43.7,
+      "avgTemperature": 29.6,
+      "avgHumidity": 69.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:36:59.427Z",
+      "avgMoisture": 44,
+      "avgTemperature": 29.2,
+      "avgHumidity": 69,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:09.432Z",
+      "avgMoisture": 44.2,
+      "avgTemperature": 29.1,
+      "avgHumidity": 69.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:19.430Z",
+      "avgMoisture": 44.4,
+      "avgTemperature": 28.6,
+      "avgHumidity": 69.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:29.436Z",
+      "avgMoisture": 44.5,
+      "avgTemperature": 28.9,
+      "avgHumidity": 70.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:39.465Z",
+      "avgMoisture": 44.7,
+      "avgTemperature": 29.1,
+      "avgHumidity": 70,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:49.461Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 28.9,
+      "avgHumidity": 70,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:37:59.462Z",
+      "avgMoisture": 44.9,
+      "avgTemperature": 28.5,
+      "avgHumidity": 70.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:09.468Z",
+      "avgMoisture": 45.1,
+      "avgTemperature": 28.6,
+      "avgHumidity": 70.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:19.478Z",
+      "avgMoisture": 45.3,
+      "avgTemperature": 28.4,
+      "avgHumidity": 70.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:29.563Z",
+      "avgMoisture": 45.5,
+      "avgTemperature": 28.8,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:39.577Z",
+      "avgMoisture": 45.8,
+      "avgTemperature": 28.8,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:49.567Z",
+      "avgMoisture": 46,
+      "avgTemperature": 29.4,
+      "avgHumidity": 69.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:38:59.576Z",
+      "avgMoisture": 46.3,
+      "avgTemperature": 29.2,
+      "avgHumidity": 70.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:09.592Z",
+      "avgMoisture": 46.3,
+      "avgTemperature": 28.7,
+      "avgHumidity": 70.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:19.593Z",
+      "avgMoisture": 46.4,
+      "avgTemperature": 28.6,
+      "avgHumidity": 69.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:29.605Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 28.7,
+      "avgHumidity": 70.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:39.613Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 29.3,
+      "avgHumidity": 70.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:49.614Z",
+      "avgMoisture": 46.8,
+      "avgTemperature": 29.7,
+      "avgHumidity": 70.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:39:59.624Z",
+      "avgMoisture": 47.1,
+      "avgTemperature": 30.2,
+      "avgHumidity": 70.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:09.630Z",
+      "avgMoisture": 47.1,
+      "avgTemperature": 30.1,
+      "avgHumidity": 70.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:19.640Z",
+      "avgMoisture": 47.3,
+      "avgTemperature": 29.8,
+      "avgHumidity": 69.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:29.656Z",
+      "avgMoisture": 46.9,
+      "avgTemperature": 29.6,
+      "avgHumidity": 69.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:39.676Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 30.1,
+      "avgHumidity": 69.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:49.670Z",
+      "avgMoisture": 46.2,
+      "avgTemperature": 29.6,
+      "avgHumidity": 69.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:40:59.677Z",
+      "avgMoisture": 45.9,
+      "avgTemperature": 29.8,
+      "avgHumidity": 70.2,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:09.688Z",
+      "avgMoisture": 45.8,
+      "avgTemperature": 30.3,
+      "avgHumidity": 70,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:19.686Z",
+      "avgMoisture": 45.6,
+      "avgTemperature": 30.3,
+      "avgHumidity": 69.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:29.691Z",
+      "avgMoisture": 45.4,
+      "avgTemperature": 30.7,
+      "avgHumidity": 70.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:39.706Z",
+      "avgMoisture": 45.1,
+      "avgTemperature": 30.5,
+      "avgHumidity": 70.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:49.708Z",
+      "avgMoisture": 44.9,
+      "avgTemperature": 30.6,
+      "avgHumidity": 70.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:41:59.715Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 30.8,
+      "avgHumidity": 71.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:42:09.722Z",
+      "avgMoisture": 44.7,
+      "avgTemperature": 30.6,
+      "avgHumidity": 71.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:42:19.732Z",
+      "avgMoisture": 44.6,
+      "avgTemperature": 30.3,
+      "avgHumidity": 71.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:09.867Z",
+      "avgMoisture": 44.2,
+      "avgTemperature": 30.1,
+      "avgHumidity": 71.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:19.862Z",
+      "avgMoisture": 44.4,
+      "avgTemperature": 29.8,
+      "avgHumidity": 71.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:29.881Z",
+      "avgMoisture": 44.6,
+      "avgTemperature": 29.8,
+      "avgHumidity": 71.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:39.871Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 29.7,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:49.877Z",
+      "avgMoisture": 45,
+      "avgTemperature": 29.5,
+      "avgHumidity": 70.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:43:59.885Z",
+      "avgMoisture": 45.2,
+      "avgTemperature": 29.8,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:09.893Z",
+      "avgMoisture": 45.3,
+      "avgTemperature": 30.5,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:19.896Z",
+      "avgMoisture": 45.5,
+      "avgTemperature": 30.4,
+      "avgHumidity": 70.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:29.949Z",
+      "avgMoisture": 45.7,
+      "avgTemperature": 30.3,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:39.932Z",
+      "avgMoisture": 45.9,
+      "avgTemperature": 30.4,
+      "avgHumidity": 71,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:49.940Z",
+      "avgMoisture": 46,
+      "avgTemperature": 29.9,
+      "avgHumidity": 71,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:44:59.951Z",
+      "avgMoisture": 46.3,
+      "avgTemperature": 30.1,
+      "avgHumidity": 71.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:45:09.961Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 30.7,
+      "avgHumidity": 72,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:45:19.973Z",
+      "avgMoisture": 46.8,
+      "avgTemperature": 30.3,
+      "avgHumidity": 72,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:45:29.981Z",
+      "avgMoisture": 47,
+      "avgTemperature": 30,
+      "avgHumidity": 71.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:45:39.992Z",
+      "avgMoisture": 47.2,
+      "avgTemperature": 30.3,
+      "avgHumidity": 71.1,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:45:50.005Z",
+      "avgMoisture": 47.4,
+      "avgTemperature": 30.9,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:00.011Z",
+      "avgMoisture": 47.5,
+      "avgTemperature": 31.1,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:10.017Z",
+      "avgMoisture": 47.8,
+      "avgTemperature": 31,
+      "avgHumidity": 71.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:20.023Z",
+      "avgMoisture": 47.9,
+      "avgTemperature": 30.6,
+      "avgHumidity": 71.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:30.035Z",
+      "avgMoisture": 48.3,
+      "avgTemperature": 30.5,
+      "avgHumidity": 71,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:40.048Z",
+      "avgMoisture": 48.5,
+      "avgTemperature": 30.6,
+      "avgHumidity": 71.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:46:50.058Z",
+      "avgMoisture": 48.6,
+      "avgTemperature": 30.5,
+      "avgHumidity": 70.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:00.070Z",
+      "avgMoisture": 48.8,
+      "avgTemperature": 30.2,
+      "avgHumidity": 70.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:10.079Z",
+      "avgMoisture": 48.5,
+      "avgTemperature": 29.9,
+      "avgHumidity": 70.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:20.086Z",
+      "avgMoisture": 48.1,
+      "avgTemperature": 30.3,
+      "avgHumidity": 70.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:30.100Z",
+      "avgMoisture": 48,
+      "avgTemperature": 30.1,
+      "avgHumidity": 70.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:40.117Z",
+      "avgMoisture": 47.8,
+      "avgTemperature": 29.6,
+      "avgHumidity": 70,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:47:50.119Z",
+      "avgMoisture": 47.6,
+      "avgTemperature": 29.4,
+      "avgHumidity": 69.9,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:00.129Z",
+      "avgMoisture": 47.4,
+      "avgTemperature": 29.5,
+      "avgHumidity": 69.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:10.130Z",
+      "avgMoisture": 47.2,
+      "avgTemperature": 29.3,
+      "avgHumidity": 70.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:20.148Z",
+      "avgMoisture": 47,
+      "avgTemperature": 29.5,
+      "avgHumidity": 70.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:30.148Z",
+      "avgMoisture": 46.7,
+      "avgTemperature": 29.7,
+      "avgHumidity": 71.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:40.167Z",
+      "avgMoisture": 46.4,
+      "avgTemperature": 29.8,
+      "avgHumidity": 71.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:48:50.177Z",
+      "avgMoisture": 46.2,
+      "avgTemperature": 30.1,
+      "avgHumidity": 72.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:00.186Z",
+      "avgMoisture": 46,
+      "avgTemperature": 30.2,
+      "avgHumidity": 71.8,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:10.201Z",
+      "avgMoisture": 45.6,
+      "avgTemperature": 29.9,
+      "avgHumidity": 72.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:20.201Z",
+      "avgMoisture": 45.3,
+      "avgTemperature": 29.7,
+      "avgHumidity": 71.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:30.210Z",
+      "avgMoisture": 45.2,
+      "avgTemperature": 29.7,
+      "avgHumidity": 71.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:40.229Z",
+      "avgMoisture": 45,
+      "avgTemperature": 29.1,
+      "avgHumidity": 71.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:49:50.231Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 28.6,
+      "avgHumidity": 71.2,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:00.226Z",
+      "avgMoisture": 44.5,
+      "avgTemperature": 28.7,
+      "avgHumidity": 71.4,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:10.244Z",
+      "avgMoisture": 44.3,
+      "avgTemperature": 28.7,
+      "avgHumidity": 71.5,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:20.245Z",
+      "avgMoisture": 44.1,
+      "avgTemperature": 29,
+      "avgHumidity": 71.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:30.255Z",
+      "avgMoisture": 44.4,
+      "avgTemperature": 29.2,
+      "avgHumidity": 71.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:40.267Z",
+      "avgMoisture": 44.6,
+      "avgTemperature": 29.3,
+      "avgHumidity": 72,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:50:50.266Z",
+      "avgMoisture": 44.8,
+      "avgTemperature": 29.1,
+      "avgHumidity": 72,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:00.273Z",
+      "avgMoisture": 45,
+      "avgTemperature": 29.2,
+      "avgHumidity": 71.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:10.277Z",
+      "avgMoisture": 45.1,
+      "avgTemperature": 29.3,
+      "avgHumidity": 72.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:20.291Z",
+      "avgMoisture": 45.2,
+      "avgTemperature": 29.2,
+      "avgHumidity": 72.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:30.297Z",
+      "avgMoisture": 45.4,
+      "avgTemperature": 28.8,
+      "avgHumidity": 72.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:40.312Z",
+      "avgMoisture": 45.7,
+      "avgTemperature": 29.3,
+      "avgHumidity": 71.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:51:50.315Z",
+      "avgMoisture": 46.1,
+      "avgTemperature": 29.3,
+      "avgHumidity": 70.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:00.322Z",
+      "avgMoisture": 46.3,
+      "avgTemperature": 29.2,
+      "avgHumidity": 70.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:10.345Z",
+      "avgMoisture": 46.5,
+      "avgTemperature": 29.1,
+      "avgHumidity": 70.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:20.359Z",
+      "avgMoisture": 46.7,
+      "avgTemperature": 28.6,
+      "avgHumidity": 70.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:30.371Z",
+      "avgMoisture": 46.8,
+      "avgTemperature": 29.1,
+      "avgHumidity": 71.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:40.387Z",
+      "avgMoisture": 47.1,
+      "avgTemperature": 29.2,
+      "avgHumidity": 71.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:52:50.395Z",
+      "avgMoisture": 47.3,
+      "avgTemperature": 28.5,
+      "avgHumidity": 71,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:00.409Z",
+      "avgMoisture": 47.5,
+      "avgTemperature": 28.8,
+      "avgHumidity": 70.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:10.411Z",
+      "avgMoisture": 47.7,
+      "avgTemperature": 28.9,
+      "avgHumidity": 70.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:20.410Z",
+      "avgMoisture": 47.9,
+      "avgTemperature": 28.4,
+      "avgHumidity": 70.9,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:30.415Z",
+      "avgMoisture": 48.2,
+      "avgTemperature": 28,
+      "avgHumidity": 71.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:40.422Z",
+      "avgMoisture": 48.1,
+      "avgTemperature": 28,
+      "avgHumidity": 71.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:53:50.423Z",
+      "avgMoisture": 47.7,
+      "avgTemperature": 28,
+      "avgHumidity": 71.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:00.419Z",
+      "avgMoisture": 47.6,
+      "avgTemperature": 28.4,
+      "avgHumidity": 71.6,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:10.436Z",
+      "avgMoisture": 47.3,
+      "avgTemperature": 28.4,
+      "avgHumidity": 71.9,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:20.437Z",
+      "avgMoisture": 47.1,
+      "avgTemperature": 28.2,
+      "avgHumidity": 71.7,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:30.447Z",
+      "avgMoisture": 47,
+      "avgTemperature": 28.2,
+      "avgHumidity": 72,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:40.451Z",
+      "avgMoisture": 46.9,
+      "avgTemperature": 28.1,
+      "avgHumidity": 72.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:54:50.466Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 28.4,
+      "avgHumidity": 73.1,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:00.478Z",
+      "avgMoisture": 46.4,
+      "avgTemperature": 28.3,
+      "avgHumidity": 72.3,
+      "waterUsed": 0,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:10.473Z",
+      "avgMoisture": 46,
+      "avgTemperature": 28,
+      "avgHumidity": 72.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:20.476Z",
+      "avgMoisture": 46.2,
+      "avgTemperature": 27.6,
+      "avgHumidity": 72.6,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:30.482Z",
+      "avgMoisture": 46.5,
+      "avgTemperature": 27.4,
+      "avgHumidity": 72.7,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:40.482Z",
+      "avgMoisture": 46.6,
+      "avgTemperature": 27.1,
+      "avgHumidity": 73.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:55:50.479Z",
+      "avgMoisture": 46.8,
+      "avgTemperature": 27.2,
+      "avgHumidity": 73.3,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:56:00.497Z",
+      "avgMoisture": 47,
+      "avgTemperature": 27.2,
+      "avgHumidity": 72.5,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:56:10.494Z",
+      "avgMoisture": 47.2,
+      "avgTemperature": 27,
+      "avgHumidity": 72.8,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:56:20.503Z",
+      "avgMoisture": 47.5,
+      "avgTemperature": 26.9,
+      "avgHumidity": 72.4,
+      "waterUsed": 18,
+      "rainfall": 0
+    },
+    {
+      "timestamp": "2026-12-02T13:56:30.500Z",
+      "avgMoisture": 47.7,
+      "avgTemperature": 27,
+      "avgHumidity": 72.2,
+      "waterUsed": 18,
+      "rainfall": 0
+    }
+  ],
+  "cropImages": []
+}
