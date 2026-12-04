@@ -12,14 +12,14 @@ After signing in, use **Set up my farm** to enter a farm and first zone. Enter o
 
 After a farm and zone are set up, the app generates clearly labeled simulated moisture, temperature, humidity, and pH readings every 10 seconds. These are not measurements from physical sensors. The current outdoor temperature is fetched from Open-Meteo every 15 minutes using the saved farm location; only that location is sent to Open-Meteo, and the server needs internet access. Sensor values refresh in the dashboard automatically while it is open.
 
-Open the site and select **Create account**. Configure Brevo by copying `.env.example` to `.env`, then set `BREVO_API_KEY` and a verified `BREVO_SENDER_EMAIL` from your Brevo account. You can optionally set `BREVO_SENDER_NAME`; SMTP settings remain available as a fallback if Brevo is not configured. Keep `.env` private and never commit API keys:
+Open the site and select **Create account**. Configure email delivery in the ignored local `.env` file. For Brevo SMTP, set `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=587`, `SMTP_SECURE=false`, your Brevo SMTP login in `SMTP_USER` and SMTP key in `SMTP_PASS`, and a verified sender address in `SMTP_FROM`. Alternatively, set both `BREVO_API_KEY` and verified `BREVO_SENDER_EMAIL` to use Brevo's API; if both methods are configured, the API is used. Keep `.env` private and never commit credentials:
 
 ```powershell
 Copy-Item .env.example .env
 notepad .env
 ```
 
-Restart the server, create the account, enter the emailed six-digit code, then sign in. Brevo delivers the same six-digit OTP used by the app; codes expire after 10 minutes, allow five attempts, and can be resent once per minute. Passwords must be at least 10 characters.
+Restart the server, create the account, enter the emailed six-digit code, then sign in. Email delivery sends the same six-digit OTP used by the app; codes expire after 10 minutes, allow five attempts, and can be resent once per minute. Passwords must be at least 10 characters.
 
 Without Brevo or SMTP settings, account creation responds with a configuration error and does not create an account or grant access. The SQLite database is local application data and is excluded from Git; back it up separately if you deploy or move the application.
 

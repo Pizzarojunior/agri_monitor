@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { DatabaseSync } = require("node:sqlite");
-require("dotenv").config();
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const nodemailer = require("nodemailer");
 
 const app = express();
@@ -15,7 +15,8 @@ const OTP_DURATION_MS = 10 * 60 * 1000;
 const OTP_RESEND_DELAY_MS = 60 * 1000;
 const WEATHER_REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 const weatherRefreshes = new Set();
-const transporter = process.env.SMTP_HOST && process.env.SMTP_PORT && process.env.SMTP_USER && process.env.SMTP_PASS && process.env.EMAIL_FROM
+const smtpFrom = process.env.SMTP_FROM || process.env.EMAIL_FROM;
+const transporter = process.env.SMTP_HOST && process.env.SMTP_PORT && process.env.SMTP_USER && process.env.SMTP_PASS && smtpFrom
   ? nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT),
@@ -189,7 +190,7 @@ async function sendVerificationEmail({ toEmail, toName, code }) {
     throw new Error("Email delivery is not configured. Set Brevo credentials or configure SMTP in the server's .env file.");
   }
   return transporter.sendMail({
-    from: process.env.EMAIL_FROM,
+    from: smtpFrom,
     to: toEmail,
     subject: "Your AgriLens verification code",
     text: `Hello ${toName || toEmail},\n\nYour AgriLens verification code is ${code}. It expires in 10 minutes.\n\nIf you did not create an AgriLens account, you can ignore this email.`
